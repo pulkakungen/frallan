@@ -7,7 +7,7 @@
    emoji och en högtalarknapp som läser upp uppgiften.
    ========================================================= */
 
-const APP_VERSION = "v36 (22 dec, läsbingo + julstäd delat med Sassa och Emil)";
+const APP_VERSION = "v37 (22 dec, damma i badrummet nere)";
 
 const DEMO_MODE = new URLSearchParams(location.search).get("demo") === "1";
 const STORAGE_KEY = DEMO_MODE ? "frallan_demo_state_v1" : "frallan_state_v1";
@@ -204,6 +204,7 @@ const TASK_SECTIONS = [
         emoji: "🚿",
         tasks: [
           { id: "jul-bad-plocka", emoji: "🧺", text: "Plocka undan" },
+          { id: "jul-bad-damma", emoji: "🕸️", text: "Damma" },
           { id: "jul-bad-silar", emoji: "🕳️", text: "Tömma silar" },
           { id: "jul-bad-matta-ut", emoji: "📤", text: "Ta ut mattan" },
           { id: "jul-bad-golv", emoji: "🧹", text: "Töm golvet" },
