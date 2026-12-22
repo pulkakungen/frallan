@@ -7,7 +7,7 @@
    emoji och en högtalarknapp som läser upp uppgiften.
    ========================================================= */
 
-const APP_VERSION = "v33 (8 nov, januarikiwi)";
+const APP_VERSION = "v34 (22 dec, jullov)";
 
 const DEMO_MODE = new URLSearchParams(location.search).get("demo") === "1";
 const STORAGE_KEY = DEMO_MODE ? "frallan_demo_state_v1" : "frallan_state_v1";
@@ -90,6 +90,10 @@ function utom(...dagar) {
 // själv på måndagen den 2 november utan att något behöver ändras.
 const LOVVECKA = { fran: "2026-10-26", till: "2026-11-01" };
 
+// Jullovet. Allt som rör skolan är avstängt till och med den 10 januari,
+// skolan börjar den 11:e.
+const JULLOV = { fran: "2026-12-22", till: "2027-01-10" };
+
 // Frukt packas bara de dagar han faktiskt går till fritids.
 const LOVVECKA_UTOM_FRITIDSDAGAR = {
   fran: LOVVECKA.fran,
@@ -108,10 +112,10 @@ const TASK_SECTIONS = [
       { id: "frukost", emoji: "🥣", text: "Ät frukost" },
       { id: "plocka-frukost", emoji: "🧽", text: "Plocka undan frukosten" },
       { id: "tander-morgon", emoji: "🪥", text: "Borsta tänder" },
-      { id: "frukt", emoji: "🍎", text: "Packa frukt", days: utom(DAG_LOR, DAG_SON), dolj: LOVVECKA_UTOM_FRITIDSDAGAR },
-      { id: "gympa", emoji: "🩳", text: "Ta med gympakläder", days: [DAG_TIS, DAG_TORS], dolj: LOVVECKA },
-      { id: "vaska", emoji: "🎒", text: "Ta väskan", days: VARDAGAR },
-      { id: "skolan", emoji: "🏫", text: "Gå till skolan", days: VARDAGAR, dolj: LOVVECKA },
+      { id: "frukt", emoji: "🍎", text: "Packa frukt", days: utom(DAG_LOR, DAG_SON), dolj: [LOVVECKA_UTOM_FRITIDSDAGAR, JULLOV] },
+      { id: "gympa", emoji: "🩳", text: "Ta med gympakläder", days: [DAG_TIS, DAG_TORS], dolj: [LOVVECKA, JULLOV] },
+      { id: "vaska", emoji: "🎒", text: "Ta väskan", days: VARDAGAR, dolj: JULLOV },
+      { id: "skolan", emoji: "🏫", text: "Gå till skolan", days: VARDAGAR, dolj: [LOVVECKA, JULLOV] },
       { id: "fritids", emoji: "🧒", text: "Gå till fritids", days: [DAG_TIS, DAG_ONS, DAG_TORS], bara: LOVVECKA }
     ]
   },
@@ -128,7 +132,7 @@ const TASK_SECTIONS = [
       { id: "besticken", emoji: "🍴", text: "Töm besticken" },
       { id: "duka", emoji: "🍽️", text: "Duka" },
       { id: "duka-undan", emoji: "🧽", text: "Duka undan" },
-      { id: "laslaxa", emoji: "📖", text: "Gör läsläxan", days: utom(DAG_FRE, DAG_LOR, DAG_SON) },
+      { id: "laslaxa", emoji: "📖", text: "Gör läsläxan", days: utom(DAG_FRE, DAG_LOR, DAG_SON), dolj: JULLOV },
       { id: "skrivbord", emoji: "🧹", text: "Städa skrivbordet", days: [DAG_LOR] },
       { id: "lordagsgodis", emoji: "🍬", text: "Handla lördagsgodis", days: [DAG_LOR] }
     ]
@@ -148,7 +152,7 @@ const TASK_SECTIONS = [
     tasks: [
       { id: "duscha", emoji: "🚿", text: "Duscha", days: [DAG_ONS, DAG_FRE] },
       { id: "tander-kvall", emoji: "🪥", text: "Borsta tänder" },
-      { id: "packa-vaska", emoji: "🎒", text: "Packa skolväskan", days: utom(DAG_FRE, DAG_LOR), dolj: LOVVECKA },
+      { id: "packa-vaska", emoji: "🎒", text: "Packa skolväskan", days: utom(DAG_FRE, DAG_LOR), dolj: [LOVVECKA, JULLOV] },
       { id: "saga", emoji: "📚", text: "Läs en saga" },
       { id: "sova", emoji: "😴", text: "Sova gott" }
     ]
@@ -176,7 +180,10 @@ function inomFonster(fonster, date) {
 // task.days: bara vissa veckodagar. task.parity: "even"/"odd" ger varannan dag.
 // task.dolj: göms inom ett datumfönster. task.bara: finns bara inom ett.
 function isTaskActiveOnDate(task, date) {
-  if (task.dolj && inomFonster(task.dolj, date)) return false;
+  // dolj får vara ett fönster eller flera, en uppgift kan ju ligga nere
+  // under både ett höstlov och ett jullov.
+  const dolda = !task.dolj ? [] : Array.isArray(task.dolj) ? task.dolj : [task.dolj];
+  if (dolda.some((f) => inomFonster(f, date))) return false;
   if (task.bara && !inomFonster(task.bara, date)) return false;
   if (task.days && !task.days.includes(date.getDay())) return false;
   if (task.parity) {
