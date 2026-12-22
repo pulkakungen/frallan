@@ -7,7 +7,7 @@
    emoji och en högtalarknapp som läser upp uppgiften.
    ========================================================= */
 
-const APP_VERSION = "v35 (22 dec, julstäd delat med Sassa och Emil)";
+const APP_VERSION = "v36 (22 dec, läsbingo + julstäd delat med Sassa och Emil)";
 
 const DEMO_MODE = new URLSearchParams(location.search).get("demo") === "1";
 const STORAGE_KEY = DEMO_MODE ? "frallan_demo_state_v1" : "frallan_state_v1";
@@ -111,6 +111,7 @@ const TASK_SECTIONS = [
       { id: "klader", emoji: "👕", text: "Ta på kläder" },
       { id: "frukost", emoji: "🥣", text: "Ät frukost" },
       { id: "plocka-frukost", emoji: "🧽", text: "Plocka undan frukosten" },
+      { id: "diskmaskin", emoji: "🫧", text: "Töm diskmaskinen" },
       { id: "tander-morgon", emoji: "🪥", text: "Borsta tänder" },
       { id: "frukt", emoji: "🍎", text: "Packa frukt", days: utom(DAG_LOR, DAG_SON), dolj: [LOVVECKA_UTOM_FRITIDSDAGAR, JULLOV] },
       { id: "gympa", emoji: "🩳", text: "Ta med gympakläder", days: [DAG_TIS, DAG_TORS], dolj: [LOVVECKA, JULLOV] },
@@ -133,6 +134,7 @@ const TASK_SECTIONS = [
       { id: "duka", emoji: "🍽️", text: "Duka" },
       { id: "duka-undan", emoji: "🧽", text: "Duka undan" },
       { id: "laslaxa", emoji: "📖", text: "Gör läsläxan", days: utom(DAG_FRE, DAG_LOR, DAG_SON), dolj: JULLOV },
+      { id: "lasbingo", emoji: "🎯", text: "Läsbingo" },
       { id: "skrivbord", emoji: "🧹", text: "Städa skrivbordet", days: [DAG_LOR] },
       { id: "lordagsgodis", emoji: "🍬", text: "Handla lördagsgodis", days: [DAG_LOR] }
     ]
