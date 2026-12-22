@@ -7,7 +7,7 @@
    emoji och en högtalarknapp som läser upp uppgiften.
    ========================================================= */
 
-const APP_VERSION = "v37 (22 dec, damma i badrummet nere)";
+const APP_VERSION = "v38 (22 dec, skor i inre hallen)";
 
 const DEMO_MODE = new URLSearchParams(location.search).get("demo") === "1";
 const STORAGE_KEY = DEMO_MODE ? "frallan_demo_state_v1" : "frallan_state_v1";
@@ -237,7 +237,8 @@ const TASK_SECTIONS = [
           { id: "jul-inre-plocka", emoji: "🧺", text: "Plocka undan" },
           { id: "jul-inre-damma", emoji: "🕸️", text: "Damma" },
           { id: "jul-inre-dammsuga", emoji: "🧹", text: "Dammsuga" },
-          { id: "jul-inre-moppa", emoji: "🪣", text: "Moppa" }
+          { id: "jul-inre-moppa", emoji: "🪣", text: "Moppa" },
+          { id: "jul-inre-skor", emoji: "👞", text: "Ställ skorna i ordning" }
         ]
       },
       {
