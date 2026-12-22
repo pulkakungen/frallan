@@ -7,7 +7,7 @@
    emoji och en högtalarknapp som läser upp uppgiften.
    ========================================================= */
 
-const APP_VERSION = "v34 (22 dec, jullov)";
+const APP_VERSION = "v35 (22 dec, julstäd delat med Sassa och Emil)";
 
 const DEMO_MODE = new URLSearchParams(location.search).get("demo") === "1";
 const STORAGE_KEY = DEMO_MODE ? "frallan_demo_state_v1" : "frallan_state_v1";
@@ -156,8 +156,150 @@ const TASK_SECTIONS = [
       { id: "saga", emoji: "📚", text: "Läs en saga" },
       { id: "sova", emoji: "😴", text: "Sova gott" }
     ]
+  },
+  {
+    // Tillfälligt, se isJulstadActive - försvinner av sig själv efter julafton.
+    // Delas med Sassas och Emils appar via Sassibrass worker, se JULSTAD_WORKER_URL.
+    // Rum med uppgifter i en bestämd ordning: rooms styr lås/nedräknare,
+    // tasks är den platta listan (alla rum ihop) som resten av appen
+    // redan förstår sig på.
+    id: "julstad",
+    emoji: "🎄",
+    title: "Julstäd",
+    rooms: [
+      {
+        id: "vardagsrummet",
+        title: "Vardagsrummet",
+        emoji: "🛋️",
+        tasks: [
+          { id: "jul-plocka", emoji: "🧺", text: "Plocka undan" },
+          { id: "jul-damma", emoji: "🕸️", text: "Damma, från taket och neråt" },
+          { id: "jul-torka-ytor", emoji: "🧽", text: "Dammtorka och torka ytor" },
+          { id: "jul-dammsuga", emoji: "🧹", text: "Dammsuga" },
+          { id: "jul-moppa", emoji: "🪣", text: "Moppa golvet" },
+          { id: "jul-piffa", emoji: "🛋️", text: "Piffa (vik filtar, fluffa kuddar)" },
+          { id: "jul-pynta", emoji: "🎄", text: "Pynta" }
+        ]
+      },
+      {
+        id: "rosa-rummet",
+        title: "Rosa rummet",
+        emoji: "🌸",
+        tasks: [
+          { id: "jul-rosa-plocka", emoji: "🧺", text: "Plocka undan" },
+          { id: "jul-rosa-damma", emoji: "🕸️", text: "Damma, från taket och neråt" },
+          { id: "jul-rosa-bokhyllor", emoji: "📚", text: "Damma och ställ i ordning bokhyllorna" },
+          { id: "jul-rosa-torka-ytor", emoji: "🧽", text: "Dammtorka och torka ytor" },
+          { id: "jul-rosa-dammsuga", emoji: "🧹", text: "Dammsuga" },
+          { id: "jul-rosa-moppa", emoji: "🪣", text: "Moppa golvet" },
+          { id: "jul-rosa-piffa", emoji: "🛋️", text: "Piffa (vik filtar, fluffa kuddar)" },
+          { id: "jul-rosa-pynta", emoji: "🎄", text: "Pynta" }
+        ]
+      },
+      {
+        id: "badrummet",
+        title: "Badrummet",
+        emoji: "🚿",
+        tasks: [
+          { id: "jul-bad-plocka", emoji: "🧺", text: "Plocka undan" },
+          { id: "jul-bad-silar", emoji: "🕳️", text: "Tömma silar" },
+          { id: "jul-bad-matta-ut", emoji: "📤", text: "Ta ut mattan" },
+          { id: "jul-bad-golv", emoji: "🧹", text: "Töm golvet" },
+          { id: "jul-bad-spegel", emoji: "🪞", text: "Putsa spegel och duschdörr" },
+          { id: "jul-bad-toalett", emoji: "🚽", text: "Toalett" },
+          { id: "jul-bad-handfat", emoji: "🚰", text: "Handfat" },
+          { id: "jul-bad-dammsuga", emoji: "🧹", text: "Dammsuga" },
+          { id: "jul-bad-moppa", emoji: "🪣", text: "Moppa" },
+          { id: "jul-bad-pynta", emoji: "🎄", text: "Pynta" },
+          { id: "jul-bad-tillbaka", emoji: "📥", text: "Tillbaka med saker och mattan" }
+        ]
+      },
+      {
+        id: "ytterhallen",
+        title: "Ytterhallen",
+        emoji: "🥾",
+        tasks: [
+          { id: "jul-ytter-ut", emoji: "👟", text: "Allt ut (utomhus)" },
+          { id: "jul-ytter-damma", emoji: "🕸️", text: "Damma" },
+          { id: "jul-ytter-dammsuga", emoji: "🧹", text: "Dammsuga" },
+          { id: "jul-ytter-moppa", emoji: "🪣", text: "Moppa" },
+          { id: "jul-ytter-skor", emoji: "👞", text: "Skor och jackor i ordning" }
+        ]
+      },
+      {
+        id: "inre-hallen",
+        title: "Inre hallen",
+        emoji: "🚪",
+        tasks: [
+          { id: "jul-inre-plocka", emoji: "🧺", text: "Plocka undan" },
+          { id: "jul-inre-damma", emoji: "🕸️", text: "Damma" },
+          { id: "jul-inre-dammsuga", emoji: "🧹", text: "Dammsuga" },
+          { id: "jul-inre-moppa", emoji: "🪣", text: "Moppa" }
+        ]
+      },
+      {
+        id: "trappan",
+        title: "Trappan upp till andra våningen",
+        emoji: "🪜",
+        tasks: [
+          { id: "jul-trappa-damma", emoji: "🕸️", text: "Damma" },
+          { id: "jul-trappa-dammsuga", emoji: "🧹", text: "Dammsuga" },
+          { id: "jul-trappa-moppa", emoji: "🪣", text: "Moppa" }
+        ]
+      },
+      {
+        id: "koket",
+        title: "Köket",
+        emoji: "🍽️",
+        tasks: [
+          { id: "jul-kok-plocka", emoji: "🧺", text: "Plocka undan" },
+          { id: "jul-kok-skap", emoji: "🚪", text: "Torka alla skåp" },
+          { id: "jul-kok-kakel", emoji: "🧽", text: "Torka kakel och bänkar" },
+          { id: "jul-kok-dammsuga", emoji: "🧹", text: "Dammsug" },
+          { id: "jul-kok-moppa", emoji: "🪣", text: "Moppa" },
+          { id: "jul-kok-pynta", emoji: "🎄", text: "Pynta" }
+        ]
+      },
+      {
+        id: "badrummet-uppe",
+        title: "Badrummet där uppe",
+        emoji: "🛁",
+        tasks: [
+          { id: "jul-baduppe-matta", emoji: "📤", text: "Ta ut mattan" },
+          { id: "jul-baduppe-plocka", emoji: "🧺", text: "Plocka undan" },
+          { id: "jul-baduppe-handfat", emoji: "🚰", text: "Handfat" },
+          { id: "jul-baduppe-spegel", emoji: "🪞", text: "Spegel" },
+          { id: "jul-baduppe-dammsuga", emoji: "🧹", text: "Dammsuga" },
+          { id: "jul-baduppe-moppa", emoji: "🪣", text: "Moppa" }
+        ]
+      },
+      {
+        // Tänds inte förrän sent på kvällen, se visibleFrom.
+        id: "sassas-rum",
+        title: "Sassas rum",
+        emoji: "🛏️",
+        visibleFrom: new Date(2026, 11, 22, 18, 0, 0),
+        tasks: [
+          { id: "jul-sassa-plocka", emoji: "🧺", text: "Plocka undan" },
+          { id: "jul-sassa-damma", emoji: "🕸️", text: "Damma" },
+          { id: "jul-sassa-dammsuga", emoji: "🧹", text: "Dammsuga" },
+          { id: "jul-sassa-moppa", emoji: "🪣", text: "Moppa" }
+        ]
+      }
+    ],
+    get tasks() {
+      return this.rooms.filter((r) => !r.visibleFrom || new Date() >= r.visibleFrom).flatMap((r) => r.tasks);
+    }
   }
 ];
+
+// Julstäd delat mellan Sassas, Olles och Emils appar: 22-24 dec, julafton
+// kl 17. Samma uträkning i alla tre, se Sassibrass app.js för originalet.
+function isJulstadActive(date = new Date()) {
+  const start = new Date(2026, 11, 22, 0, 0, 0);
+  const end = new Date(2026, 11, 24, 17, 0, 0);
+  return date >= start && date <= end;
+}
 
 function dayOfYear(date) {
   const start = new Date(date.getFullYear(), 0, 1);
@@ -193,14 +335,27 @@ function isTaskActiveOnDate(task, date) {
   }
   return true;
 }
+// Julstäd-uppgifter (id börjar på "jul-") lever i egna fält som inte nollas
+// varje dygn, allt annat använder den vanliga dagsstatusen.
+function isJulstadTaskId(id) {
+  return id.startsWith("jul-");
+}
+function isTaskDone(taskId) {
+  return isJulstadTaskId(taskId) ? !!state.julstadDone[taskId] : !!state.completedToday[taskId];
+}
+
 function activeTasksForSection(section, date) {
   const d = date === undefined ? new Date() : date;
+  if (section.id === "julstad" && !isJulstadActive(d)) return [];
   return section.tasks.filter((t) => isTaskActiveOnDate(t, d)).concat(extrasForSection(section.id, d));
 }
 /* ---------------------------------------------------------
    Servern: dagens läge skickas upp, engångsuppgifter hämtas ner
    --------------------------------------------------------- */
 const PUSH_WORKER_URL = "https://frallan-push.bella-sassibrass.workers.dev";
+// Julstäd är gemensamt för Sassas, Olles och Emils appar, så den pratar
+// med Sassibrass egen worker istället för Frallans egen.
+const JULSTAD_WORKER_URL = "https://sassibrass-push.bella-sassibrass.workers.dev";
 const EXTRA_STORAGE = "frallan_extra_v1";
 let extraTasks = [];
 
@@ -242,6 +397,56 @@ async function fetchExtras() {
     }
   } catch (e) {
     // ingen uppkoppling, de sparade får duga
+  }
+}
+
+// Julstäd delas mellan Sassas, Olles och Emils appar (och föräldrapanelen),
+// via Sassibrass egen worker som gemensam källa. fetchJulstad hämtar vad
+// någon annan hunnit bocka av, syncJulstadToggle skickar ens egna ändringar.
+async function fetchJulstad() {
+  if (!isJulstadActive()) return;
+  try {
+    const res = await fetch(JULSTAD_WORKER_URL + "/julstad");
+    if (!res.ok) return;
+    const data = await res.json();
+    const serverDone = data.done || {};
+    const localDone = state.julstadDone || {};
+    // Union, inte en ren överskrivning, så en lokal avbockning som ännu
+    // inte hunnit till servern inte tappas.
+    const missingOnServer = Object.keys(localDone).filter((id) => !serverDone[id]);
+
+    state.julstadDone = { ...serverDone, ...localDone };
+    state.julstadRewarded = { ...(data.rewarded || {}), ...(state.julstadRewarded || {}) };
+    state.julstadStars = Math.max(typeof data.stars === "number" ? data.stars : 0, state.julstadStars || 0);
+    saveState();
+    if (state.petType) {
+      renderTaskSections();
+      updateStatsUI();
+    }
+
+    missingOnServer.forEach((taskId) => syncJulstadToggle(taskId, true));
+  } catch (e) {
+    // ingen uppkoppling, det lokalt sparade läget får duga tills vidare
+  }
+}
+
+async function syncJulstadToggle(taskId, done) {
+  try {
+    const res = await fetch(JULSTAD_WORKER_URL + "/julstad/toggle", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ taskId, done })
+    });
+    if (!res.ok) return;
+    const data = await res.json();
+    state.julstadDone = data.done || {};
+    state.julstadRewarded = data.rewarded || {};
+    state.julstadStars = typeof data.stars === "number" ? data.stars : state.julstadStars;
+    saveState();
+    renderTaskSections();
+    updateStatsUI();
+  } catch (e) {
+    // ingen uppkoppling, den egna avbockningen står kvar lokalt tills vidare
   }
 }
 
@@ -377,7 +582,12 @@ async function hamtaLage() {
 }
 
 function totalTasksForDate(date) {
-  return TASK_SECTIONS.reduce((s, sec) => s + activeTasksForSection(sec, date).length, 0);
+  // Julstäd räknas inte in i dagens vanliga uppgiftstotal - den lever i
+  // egna fält över flera dagar, se isTaskDone.
+  return TASK_SECTIONS.filter((sec) => sec.id !== "julstad").reduce(
+    (s, sec) => s + activeTasksForSection(sec, date).length,
+    0
+  );
 }
 // En uppgift som tagits bort mitt på dagen ska inte ligga kvar i räkningen och
 // ge 6 av 5. Därför räknas bara de klarade som faktiskt gäller det datumet.
@@ -528,6 +738,12 @@ function defaultState() {
     lastActiveDate: null,
     completedToday: {},
     rewardedToday: {},
+    // Julstäd lever över flera dagar (22-24 dec) och delas med Sassas och
+    // Emils appar, så den rör sig i egna fält som dagsåterställningen
+    // aldrig nollar. julstadStars räknas om till skumtomtar, 5 = 1 tomte.
+    julstadDone: {},
+    julstadRewarded: {},
+    julstadStars: 0,
     totalCompleted: 0,
     sectionsCollapsed: {},
     halloween: "auto",
@@ -1285,7 +1501,7 @@ function renderTaskSections() {
     const todaysTasks = activeTasksForSection(section);
     if (todaysTasks.length === 0) return;
 
-    const doneInSection = todaysTasks.filter((t) => state.completedToday[t.id]).length;
+    const doneInSection = todaysTasks.filter((t) => isTaskDone(t.id)).length;
     const collapsed = !!state.sectionsCollapsed[section.id];
 
     const sectionEl = document.createElement("div");
@@ -1297,23 +1513,72 @@ function renderTaskSections() {
         <span class="task-section-progress">${doneInSection}/${todaysTasks.length}</span>
         <span class="task-section-chevron">▾</span>
       </div>
-      <ul class="task-list">
-        ${todaysTasks
-          .map((t) => {
-            const done = !!state.completedToday[t.id];
-            return `
-            <li class="task-item${done ? " done" : ""}" data-task="${t.id}" data-section="${section.id}">
-              <span class="task-checkbox">${done ? "✓" : ""}</span>
-              <span class="task-emoji">${t.emoji}</span>
-              <span class="task-label">${t.text}</span>
-              <button class="speak-btn" data-speak="${t.text}" title="Lyssna" aria-label="Lyssna">🔊</button>
-            </li>`;
-          })
-          .join("")}
-      </ul>
+      ${section.rooms ? renderRoomsHTML(section) : renderFlatTaskListHTML(section, todaysTasks)}
     `;
     container.appendChild(sectionEl);
   });
+}
+
+function renderFlatTaskListHTML(section, todaysTasks) {
+  return `
+    <ul class="task-list">
+      ${todaysTasks
+        .map((t) => {
+          const done = isTaskDone(t.id);
+          return `
+          <li class="task-item${done ? " done" : ""}" data-task="${t.id}" data-section="${section.id}">
+            <span class="task-checkbox">${done ? "✓" : ""}</span>
+            <span class="task-emoji">${t.emoji}</span>
+            <span class="task-label">${t.text}</span>
+            <button class="speak-btn" data-speak="${t.text}" title="Lyssna" aria-label="Lyssna">🔊</button>
+          </li>`;
+        })
+        .join("")}
+    </ul>
+  `;
+}
+
+// Rum med uppgifter i en bestämd ordning: nästa uppgift "tänds" först när
+// den förra är avbockad, plus en nedräknare per rum.
+function renderRoomsHTML(section) {
+  const visibleRooms = section.rooms.filter((r) => !r.visibleFrom || new Date() >= r.visibleFrom);
+  const stars = state.julstadStars || 0;
+  const tomtar = Math.floor(stars / 5);
+  const starsTillNext = stars % 5;
+  return `
+    <div class="julstad-stars">⭐ ${stars} stjärnor samlade, ${tomtar} skumtomtar intjänade (${starsTillNext}/5 till nästa)</div>
+    <div class="julstad-rooms">
+      ${visibleRooms
+        .map((room) => {
+          const doneInRoom = room.tasks.filter((t) => isTaskDone(t.id)).length;
+          const kvar = room.tasks.length - doneInRoom;
+          return `
+          <div class="julstad-room">
+            <div class="julstad-room-header">
+              <span class="julstad-room-emoji">${room.emoji}</span>
+              <span class="julstad-room-title">${room.title}</span>
+              <span class="julstad-room-countdown">${kvar === 0 ? "Klart! 🎉" : kvar + " kvar"}</span>
+            </div>
+            <ul class="task-list">
+              ${room.tasks
+                .map((t, i) => {
+                  const done = isTaskDone(t.id);
+                  const locked = !done && room.tasks.slice(0, i).some((prev) => !isTaskDone(prev.id));
+                  return `
+                  <li class="task-item${done ? " done" : ""}${locked ? " locked" : ""}" data-task="${t.id}" data-section="${section.id}">
+                    <span class="task-checkbox">${done ? "✓" : locked ? "🔒" : ""}</span>
+                    <span class="task-emoji">${t.emoji}</span>
+                    <span class="task-label">${t.text}</span>
+                    ${locked ? "" : `<button class="speak-btn" data-speak="${t.text}" title="Lyssna" aria-label="Lyssna">🔊</button>`}
+                  </li>`;
+                })
+                .join("")}
+            </ul>
+          </div>`;
+        })
+        .join("")}
+    </div>
+  `;
 }
 
 function renderAll() {
@@ -1434,23 +1699,30 @@ function checkEggAndBaby() {
    Logik
    --------------------------------------------------------- */
 function completeTask(taskId, sectionId) {
-  if (state.completedToday[taskId]) {
-    delete state.completedToday[taskId];
+  const julstad = isJulstadTaskId(taskId);
+  const doneMap = julstad ? state.julstadDone : state.completedToday;
+  const rewardedMap = julstad ? state.julstadRewarded : state.rewardedToday;
+
+  if (doneMap[taskId]) {
+    delete doneMap[taskId];
+    if (julstad) syncJulstadToggle(taskId, false);
     recordToday();
     renderTaskSections();
     updateStatsUI();
     return;
   }
 
-  state.completedToday[taskId] = true;
+  doneMap[taskId] = true;
+  if (julstad) syncJulstadToggle(taskId, true);
 
-  if (!state.rewardedToday[taskId]) {
-    state.rewardedToday[taskId] = true;
+  if (!rewardedMap[taskId]) {
+    rewardedMap[taskId] = true;
     const reward = rewardForTask(taskId);
     if (reward !== "none") state.xp += XP_PER_TASK;
     if (reward === "food" || reward === "both") state.food = clamp(state.food + 1, 0, MAX_FOOD);
     if (reward === "love" || reward === "both") state.love = clamp(state.love + 1, 0, MAX_LOVE);
     state.totalCompleted += 1;
+    if (julstad) state.julstadStars = (state.julstadStars || 0) + 1;
 
     const levelBefore = state.level;
     let leveledUp = false;
@@ -1498,13 +1770,15 @@ function completeTask(taskId, sectionId) {
     }
 
     const section = TASK_SECTIONS.find((s) => s.id === sectionId);
-    const sectionDone = activeTasksForSection(section).every((t) => state.completedToday[t.id]);
+    const sectionDone = activeTasksForSection(section).every((t) => isTaskDone(t.id));
     if (sectionDone) {
       setTimeout(() => showToast(pick(SECTION_COMPLETE_MESSAGES)), leveledUp ? 750 : 400);
       burstConfetti(20);
     }
 
-    if (antalKlaradaForDatum() >= totalTasksToday()) {
+    // Julstäd räknas inte med i "allt klart idag"-firandet, det är en egen
+    // flerdagarsgrej vid sidan av den vanliga dagslistan.
+    if (!julstad && antalKlaradaForDatum() >= totalTasksToday()) {
       setTimeout(() => {
         showToast(pick(ALL_DONE_MESSAGES), true);
         burstConfetti(50);
@@ -1630,7 +1904,10 @@ function initAppEvents() {
       return;
     }
     const item = e.target.closest(".task-item");
-    if (item) completeTask(item.dataset.task, item.dataset.section);
+    if (item) {
+      if (item.classList.contains("locked")) return;
+      completeTask(item.dataset.task, item.dataset.section);
+    }
   });
 
   document.getElementById("feed-btn").addEventListener("click", feedPet);
@@ -1768,16 +2045,23 @@ async function init() {
   if (state.petType) recordToday();
   fetchExtras();
   syncStateToWorker();
+  fetchJulstad();
 
   // hämta om när appen kommer fram igen, så den tar vid där en annan enhet
-  // slutade och nya extrauppgifter dyker upp
+  // slutade och nya extrauppgifter dyker upp, och så Julstäd visar vad
+  // Sassa/Emil hunnit bocka av medan appen låg still
   document.addEventListener("visibilitychange", () => {
     if (!document.hidden) {
       hamtaLage();
       fetchExtras();
       syncStateToWorker();
+      fetchJulstad();
     }
   });
+
+  // pollar medan appen är öppen, så en avbockning i en annan app dyker upp
+  // utan att man behöver byta flik och tillbaka
+  setInterval(fetchJulstad, 20000);
 
   const vEl = document.getElementById("app-version");
   if (vEl) vEl.textContent = APP_VERSION;

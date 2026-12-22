@@ -548,6 +548,56 @@ button {
   text-decoration-color: var(--green-dark);
 }
 
+.task-item.locked {
+  opacity: 0.45;
+  cursor: default;
+}
+.task-item.locked .task-checkbox {
+  border-color: var(--ink-soft);
+  font-size: 0.9rem;
+}
+.task-item.locked:active { transform: none; }
+
+/* ---------- julstäd: rum med ordning och nedräknare ---------- */
+.task-section.collapsed .julstad-rooms,
+.task-section.collapsed .julstad-stars { display: none; }
+.julstad-stars {
+  margin: 0 12px 10px;
+  padding: 8px 12px;
+  background: var(--yellow);
+  border-radius: var(--radius-sm);
+  font-weight: 800;
+  font-size: 0.9rem;
+  color: var(--ink);
+  text-align: center;
+}
+.julstad-rooms {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 0 12px 12px;
+}
+.julstad-room-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 800;
+  font-size: 1rem;
+  color: var(--ink-soft);
+  margin-bottom: 8px;
+}
+.julstad-room-emoji { font-size: 1.2rem; }
+.julstad-room-title { flex: 1; }
+.julstad-room-countdown {
+  font-size: 0.85rem;
+  font-weight: 800;
+  color: var(--orange-dark);
+  background: var(--orange);
+  border-radius: 999px;
+  padding: 2px 10px;
+}
+.julstad-room .task-list { padding: 0; }
+
 /* ---------- dagens rad ---------- */
 .daily-progress {
   max-width: 640px;
